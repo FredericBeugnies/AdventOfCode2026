@@ -1,21 +1,23 @@
-﻿var p = File.ReadAllLines("../../../input.txt");
+﻿var input = File.ReadAllText("../../../input.txt").TrimEnd();
+Console.WriteLine($"Part 1: {SolvePart1(input)}");
 
-char currentPos = 'r';
-int totalDistance = 0;
-foreach (char c in p[0])
+static int SolvePart1(string input)
 {
-    totalDistance += Distance(currentPos, c);
-    currentPos = c;
+    char currentPos = 'r';
+    int totalDistance = 0;
+    foreach (char c in input)
+    {
+        totalDistance += Distance(currentPos, c);
+        currentPos = c;
+    }
+    return totalDistance;
 }
-
-Console.WriteLine($"Part 1: {totalDistance}");
 
 static int Distance(char from, char to)
 {
-    int ifrom = Index(from);
-    int iTo = Index(to);
-    if (iTo > ifrom) return iTo - ifrom;
-    else return 6 + iTo - ifrom;
+    int d = Index(to) - Index(from);
+    if (d > 0) return d;
+    else return d + 6;
 }
 
 static int Index(char c)
